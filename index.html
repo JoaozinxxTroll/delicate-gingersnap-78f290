@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SISTEMA COMPROMETIDO - GEORGE & JOAOZINXXX</title>
+    <style>
+        body { 
+            margin: 0; background: black; color: #0f0; font-family: 'Courier New', monospace;
+            background-image: url('https://gstatic.com');
+            background-size: cover; background-position: center; height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            overflow: hidden; touch-action: none;
+        }
+        .overlay { background: rgba(0,0,0,0.85); padding: 20px; border: 3px solid red; width: 90%; text-align: center; z-index: 10; }
+        .chines { color: yellow; font-size: 1.2em; }
+        .blink { animation: blinker 0.5s linear infinite; color: red; font-weight: bold; }
+        @keyframes blinker { 50% { opacity: 0; } }
+        input { background: #000; color: #0f0; border: 1px solid #0f0; padding: 10px; width: 80%; margin-top: 10px; text-align: center; }
+    </style>
+</head>
+<body onclick="startChaos()">
+
+    <div class="overlay" id="box">
+        <p class="chines">你被乔治和若昂黑了</p>
+        <h2 class="blink">SISTEMA INVASIVO DETECTADO!</h2>
+        <p>GEORGE E JOAOZINXXX ESTÃO NO CONTROLE.</p>
+        <p>COLETANDO GALERIA E CONTATOS... 88%</p>
+        <p style="color:white; font-size: 0.7em;">MANDE 100 MIL OU O H@NTA1 GAY SERA ENVIADO PARA SUA FAMILIA!</p>
+        <p id="timer">AUTO-DESTRUIÇÃO EM: 60s</p>
+        <input type="text" id="pass" placeholder="SENHA DE DESBLOQUEIO" oninput="check()">
+    </div>
+
+    <script>
+        let timeLeft = 60;
+        
+        function startChaos() {
+            // 1. TELA CHEIA OBRIGATÓRIA
+            document.documentElement.requestFullscreen();
+            
+            // 2. VIBRAÇÃO INFINITA (SÓ ANDROID)
+            if (navigator.vibrate) {
+                navigator.vibrate([500, 200, 500, 200, 500]);
+                setInterval(() => { navigator.vibrate(500); }, 1000);
+            }
+
+            // 3. VOZ DO GOOGLE BERRANDO
+            let msg = new SpeechSynthesisUtterance("VOCÊ FOI HACKEADO PELO GEORGE E JOAOZINXXX SEU MERDITA");
+            msg.lang = 'pt-BR';
+            msg.rate = 1.2;
+            window.speechSynthesis.speak(msg);
+        }
+
+        // 4. BLOQUEIO DO BOTÃO VOLTAR
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            history.go(1);
+            alert("TU NÃO É CAPAZ SEU MERDITA! O GEORGE TE VÊ!");
+        };
+
+        // 5. CONTAGEM REGRESSIVA
+        setInterval(() => {
+            if(timeLeft > 0) {
+                timeLeft--;
+                document.getElementById('timer').innerText = "AUTO-DESTRUIÇÃO EM: " + timeLeft + "s";
+            } else {
+                document.body.innerHTML = "<h1 style='color:red; font-size:3em;'>FORMATANDO...</h1>";
+                setTimeout(() => { window.location.href = "https://google.com"; }, 2000);
+            }
+        }, 1000);
+
+        function check() {
+            if (document.getElementById("pass").value.toLowerCase() === "t") {
+                alert("GEORGE ACEITOU O SUBORNO. LIBERADO!");
+                window.location.href = "https://minecraft.net";
+            }
+        }
+    </script>
+</body>
+</html>
